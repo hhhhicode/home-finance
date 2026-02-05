@@ -11,7 +11,7 @@ app = FastAPI(
 )
 
 # CORS 설정 - 프로덕션에서는 환경변수로 제한
-allowed_origins = os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
+allowed_origins = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",")
 
 app.add_middleware(
     CORSMiddleware,

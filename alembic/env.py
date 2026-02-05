@@ -6,8 +6,12 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 import os
 import sys
+from dotenv import load_dotenv
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# .env 파일 로드
+load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
 
 from app.database import Base
 from app.models import User, Category, Transaction, Asset, Budget, Currency

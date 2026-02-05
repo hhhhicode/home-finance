@@ -168,3 +168,18 @@ target/
 *.tmp
 *.temp
 .cache/
+
+# ===================
+# Node.js / Frontend
+# ===================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+frontend/dist/
+frontend/node_modules/
+.npm
+.eslintcache
+.stylelintcache
+*.tsbuildinfo

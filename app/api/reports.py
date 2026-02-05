@@ -29,13 +29,25 @@ async def get_monthly_trend(
 
 @router.get("/category-ratio", response_model=CategoryRatioResponse)
 async def get_category_ratio(
-    start_date: date,
-    end_date: date,
+    year_month: str = Query(None, pattern=r"^\d{4}-\d{2}$"),
     base_currency: str = Query("KRW", max_length=3),
     user_id: UUID = Depends(get_current_user_id),
     db: AsyncSession = Depends(get_db)
 ):
     """카테고리별 지출 비율"""
+    # year_month가 없으면 현재 월 사용
+    if year_month:
+        year, month = map(int, year_month.split('-'))
+    else:
+        today = date.today()
+        year, month = today.year, today.month
+
+    start_date = date(year, month, 1)
+    if month == 12:
+        end_date = date(year + 1, 1, 1)
+    else:
+        end_date = date(year, month + 1, 1)
+
     service = ReportService(db)
     return await service.get_category_ratio(user_id, start_date, end_date, base_currency)
 
